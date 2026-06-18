@@ -46,10 +46,10 @@ router.post('/login', async (req, res) => {
     if (!matched)
       return res.status(401).json({ error: 'Invalid email or password' });
 
-    const { id, name, created_at } = rows[0];
+    const { id, name, created_at, is_admin } = rows[0];
     const payload = { id, name, email };
     const token   = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '7d' });
-    res.json({ token, user: { id, name, email, joinedAt: created_at } });
+    res.json({ token, user: { id, name, email, joinedAt: created_at, is_admin: !!is_admin } });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Server error' });

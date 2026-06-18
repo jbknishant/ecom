@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(google-chrome --headless --disable-gpu --screenshot=/tmp/light_home2.png --window-size=1280,800 --user-data-dir=/tmp/chrome-light4 http://localhost:5173/setlight.html)"
+    ]
+  }
+}
