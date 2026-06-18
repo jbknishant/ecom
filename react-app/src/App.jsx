@@ -7,6 +7,7 @@ import CartPage       from './pages/CartPage.jsx';
 import WishlistPage   from './pages/WishlistPage.jsx';
 import ProfilePage    from './pages/ProfilePage.jsx';
 import ProductsPage   from './pages/ProductsPage.jsx';
+import ContactPage    from './pages/ContactPage.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
       <Route path="/wishlist"       element={<ProtectedRoute><WishlistPage /></ProtectedRoute>} />
       <Route path="/profile"        element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
       <Route path="/products"       element={<ProductsPage />} />
+      <Route path="/contact"        element={<ContactPage />} />
     </Routes>
   );
 }

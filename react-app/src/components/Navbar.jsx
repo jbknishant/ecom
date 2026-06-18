@@ -3,13 +3,14 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { useWishlist } from '../context/WishlistContext.jsx';
+import { useTheme } from '../context/ThemeContext.jsx';
 
 const NAV_LINKS = [
   { to: '/products',       label: 'Products'     },
   { href: '#top-selling',  label: 'Best Sellers' },
   { href: '#vendors',      label: 'Vendors'      },
   { href: '#testimonials', label: 'Reviews'      },
-  { href: '#contact',      label: 'Contact'      },
+  { to: '/contact',        label: 'Contact'      },
 ];
 
 export default function Navbar() {
@@ -18,6 +19,7 @@ export default function Navbar() {
   const { isLoggedIn, user, logout } = useAuth();
   const { count: cartCount, clearCart } = useCart();
   const { count: wishlistCount, clearWishlist } = useWishlist();
+  const { theme, toggle: toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -50,6 +52,14 @@ export default function Navbar() {
         </ul>
 
         <div className="nav-right">
+          <button
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          >
+            {theme === 'dark' ? '☀' : '☾'}
+          </button>
           <Link to="/products" className="btn-nav" style={{ fontSize: '.8rem', padding: '7px 16px' }}>Shop</Link>
           <Link to="/wishlist" className="nav-icon-btn" aria-label="Wishlist">
             ♡
